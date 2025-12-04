@@ -1,0 +1,160 @@
+<div class="menu-container">
+  <!-- Navigation Bar -->
+  <nav class="navbar">
+    <div class="nav-left">
+      <h2><i class="fas fa-film"></i> Movie Browser</h2>
+      <span class="user-info">Welcome, {{ currentUser || 'User' }}!</span>
+    </div>
+    <div class="nav-right">
+      <button class="btn btn-logout" (click)="logout()">
+        <i class="fas fa-sign-out-alt"></i> Log Out
+      </button>
+    </div>
+  </nav>
+
+  <!-- Movie Browser Content -->
+  <div class="movie-browser">
+    <header>
+      <div class="container">
+        <h1><i class="fas fa-film"></i> Movie Browser</h1>
+        <p>Browse and discover information about your favorite movies. Search by title, genre, or filter by category.</p>
+      </div>
+    </header>
+    
+    <div class="container">
+      <!-- Search Bar -->
+      <div class="search-container">
+        <div class="search-box">
+          <input 
+            type="text" 
+            [(ngModel)]="searchTerm"
+            (keyup.enter)="onSearch()"
+            placeholder="Search for movies..."
+            class="search-input"
+          >
+          <button (click)="onSearch()" class="search-button">
+            <i class="fas fa-search"></i> Search
+          </button>
+          <button *ngIf="searchTerm" (click)="clearSearch()" class="clear-button">
+            <i class="fas fa-times"></i> Clear
+          </button>
+        </div>
+      </div>
+      
+      <!-- Filter Buttons -->
+      <div class="filter-container">
+        <button 
+          class="filter-btn" 
+          [class.active]="currentFilter === 'all'"
+          (click)="onFilter('all')">
+          All Movies
+        </button>
+        <button 
+          class="filter-btn" 
+          [class.active]="currentFilter === 'action'"
+          (click)="onFilter('action')">
+          Action
+        </button>
+        <button 
+          class="filter-btn" 
+          [class.active]="currentFilter === 'drama'"
+          (click)="onFilter('drama')">
+          Drama
+        </button>
+        <button 
+          class="filter-btn" 
+          [class.active]="currentFilter === 'comedy'"
+          (click)="onFilter('comedy')">
+          Comedy
+        </button>
+        <button 
+          class="filter-btn" 
+          [class.active]="currentFilter === 'sci-fi'"
+          (click)="onFilter('sci-fi')">
+          Sci-Fi
+        </button>
+        <button 
+          class="filter-btn" 
+          [class.active]="currentFilter === 'thriller'"
+          (click)="onFilter('thriller')">
+          Thriller
+        </button>
+      </div>
+      
+      <!-- Results Count -->
+      <div class="results-count">
+        Showing {{ filteredMovies.length }} of {{ movies.length }} movies
+      </div>
+      
+      <!-- Movie Grid -->
+      <div class="movie-grid">
+        <div *ngIf="filteredMovies.length === 0" class="no-results">
+          <i class="fas fa-film fa-3x"></i>
+          <h3>No movies found</h3>
+          <p>Try a different search or filter</p>
+        </div>
+        
+        <div *ngFor="let movie of filteredMovies" 
+             class="movie-card"
+             (click)="showMovieDetails(movie)">
+          <img [src]="movie.poster" [alt]="movie.title" class="movie-poster">
+          <div class="movie-info">
+            <h3 class="movie-title">{{ movie.title }}</h3>
+            <div class="movie-meta">
+              <span>{{ movie.year }}</span>
+              <span>{{ movie.runtime }}</span>
+              <span class="movie-rating">
+                <i class="fas fa-star"></i> {{ movie.rating }}
+              </span>
+            </div>
+            <div class="movie-genre">{{ movie.genre.join(', ') }}</div>
+            <p class="movie-description">{{ movie.description }}</p>
+          </div>
+        </div>
+      </div>
+    </div>
+    
+    <!-- Movie Detail Modal -->
+    <div class="movie-detail" *ngIf="showDetail && selectedMovie">
+      <div class="detail-content">
+        <button class="detail-close" (click)="closeMovieDetails()">&times;</button>
+        <div class="detail-body">
+          <img [src]="selectedMovie.poster" [alt]="selectedMovie.title" class="detail-poster">
+          <div class="detail-info">
+            <h2 class="detail-title">{{ selectedMovie.title }}</h2>
+            <div class="detail-meta">
+              <span>{{ selectedMovie.year }}</span>
+              <span>{{ selectedMovie.runtime }}</span>
+              <span class="detail-rating">
+                <i class="fas fa-star"></i> {{ selectedMovie.rating }}/10
+              </span>
+            </div>
+            <div class="movie-genre">{{ selectedMovie.genre.join(', ') }}</div>
+            <p class="detail-description">{{ selectedMovie.description }}</p>
+            <div class="detail-cast">
+              <strong><i class="fas fa-users"></i> Cast:</strong> 
+              <span>{{ selectedMovie.cast }}</span>
+            </div>
+            <div class="detail-extra">
+              <div class="detail-director">
+                <h3><i class="fas fa-user"></i> Director</h3>
+                <p>{{ selectedMovie.director }}</p>
+              </div>
+              <div class="detail-boxoffice">
+                <h3><i class="fas fa-dollar-sign"></i> Box Office</h3>
+                <p>{{ selectedMovie.boxOffice }}</p>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+    
+    <footer>
+      <div class="container">
+        <p>Movie Browser &copy; 2023 | Data is for demonstration purposes only</p>
+        <p class="angular-version">Angular Version: 21.0.0</p>
+      </div>
+    </footer>
+  </div>
+</div>

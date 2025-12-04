@@ -1,0 +1,82 @@
+<div class="signin-container">
+  <div class="signin-card">
+    <button class="back-btn" (click)="goBack()">← Back</button>
+    
+    <h2>Sign In</h2>
+    <p class="subtitle">Create a new account</p>
+    
+    <form [formGroup]="signinForm" (ngSubmit)="onSubmit()">
+      <div class="form-group">
+        <label for="name">Full Name</label>
+        <input
+          type="text"
+          id="name"
+          formControlName="name"
+          placeholder="Enter your full name"
+          class="form-control"
+        />
+        <div *ngIf="signinForm.get('name')?.invalid && signinForm.get('name')?.touched" 
+             class="error-message">
+          Name is required
+        </div>
+      </div>
+      
+      <div class="form-group">
+        <label for="email">Email</label>
+        <input
+          type="email"
+          id="email"
+          formControlName="email"
+          placeholder="Enter your email"
+          class="form-control"
+        />
+        <div *ngIf="signinForm.get('email')?.invalid && signinForm.get('email')?.touched" 
+             class="error-message">
+          Please enter a valid email
+        </div>
+      </div>
+      
+      <div class="form-group">
+        <label for="password">Password</label>
+        <input
+          type="password"
+          id="password"
+          formControlName="password"
+          placeholder="Enter your password"
+          class="form-control"
+        />
+        <div *ngIf="signinForm.get('password')?.invalid && signinForm.get('password')?.touched" 
+             class="error-message">
+          Password must be at least 6 characters
+        </div>
+      </div>
+      
+      <div class="form-group">
+        <label for="confirmPassword">Confirm Password</label>
+        <input
+          type="password"
+          id="confirmPassword"
+          formControlName="confirmPassword"
+          placeholder="Confirm your password"
+          class="form-control"
+        />
+        <div *ngIf="signinForm.hasError('mismatch') && signinForm.get('confirmPassword')?.touched" 
+             class="error-message">
+          Passwords do not match
+        </div>
+      </div>
+      
+      <div *ngIf="errorMessage" class="error-message server-error">
+        {{ errorMessage }}
+      </div>
+      
+      <button type="submit" class="btn btn-primary" [disabled]="!signinForm.valid">
+        Sign In
+      </button>
+    </form>
+    
+    <div class="footer-links">
+      <p>Already have an account? <a routerLink="/login">Log In</a></p>
+    </div>
+  </div>
+</div>
